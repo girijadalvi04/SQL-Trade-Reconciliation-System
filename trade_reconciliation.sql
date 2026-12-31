@@ -108,13 +108,13 @@ BEGIN
 
     CREATE TABLE recon_report AS
     SELECT trade_id, fund, security, trade_date,
-   sp_run_reconciliationsp_run_reconciliation        internal_qty, custodian_qty,
+           internal_qty, custodian_qty,
            internal_price, custodian_price,
            break_type,
            DATEDIFF(p_as_of, trade_date) AS age_days,
            CASE
-               WHEN DATEDIFF(p_as_of, trade_date) <= 3 THEN '0-3 days'
-               WHEN DATEDIFF(p_as_of, trade_date) <= 7 THEN '4-7 days'
+               WHEN DATEDIFF(p_as_of, trade_date) BETWEEN 0 AND 3 THEN '0-3 days'
+               WHEN DATEDIFF(p_as_of, trade_date) BETWEEN 4 AND 7 THEN '4-7 days'
                ELSE '8+ days'
            END AS age_bucket
     FROM recon_breaks;
@@ -123,6 +123,19 @@ END //
 DELIMITER ;
 
 CALL sp_run_reconciliation('2026-11-09');
+
+SELECT COUNT(*) FROM recon_report;
+
+SELECT age_bucket, COUNT(*) AS breaks
+FROM recon_report
+GROUP BY age_bucket
+ORDER BY age_bucket;
+
+SELECT break_type, age_bucket, COUNT(*) AS breaks
+FROM recon_report
+GROUP BY break_type, age_bucket
+ORDER BY break_type, age_bucket;
+
 
 SELECT COUNT(*) FROM recon_report;
 
