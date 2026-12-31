@@ -36,5 +36,13 @@ This is a personal SQL-based project developed using MySQL to identify and analy
 ## Project Outcome
 Identified missing trades, quantity differences, and price mismatches between the two datasets and summarized the reconciliation breaks using Excel.
 
+## Project Screenshots
+
+### Reconciliation Break Summary
+<img src="output_screenshots/02_Break_Summary.png" width="500">
+
+### Age Bucket Analysis
+<img src="output_screenshots/03_Age_Bucket_Analysis.png" width="500">
+
 ## Note
 This is a personal learning project using sample datasets.
